@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Inicio | Alejandro Durán</title>
+  <header class="header">
+    <div class="contenedor">
+      <a href="#" class="logo">COSPLYS</a>
+      <button class="menu-toggle" aria-label="Abrir menú" aria-expanded="false">☰</button>
+      <nav class="nav" id="nav">
+        <ul>
+          <li><a href="#inicio">Inicio</a></li>
+          <li><a href="#servicios">Eventos</a></li>
+          <li><a href="#nosotros">Cosplays</a></li>
+          <li><a href="#contacto">Nosotros</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+  <style>
+    
+    :root {
+      --color-fondo: #580884;
+      --color-texto: #222222;
+      --color-gris: #166c34; 
+      --color-rosa: #f58ff0;
+      --color-primario: #77077f;
+      --radio: 8px;
+      --ancho-max: 1200px;
+      --fuente: "Inter", comic sans, Helvetica, sans-serif;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: var(--fuente);
+      color: var(--color-texto);
+      background: var(--color-fondo);
+      line-height: 1.6;
+    }
+
+    img { max-width: 100%; display: block; }
+    a { color: inherit; text-decoration: none; }
+
+    .contenedor {
+      width: 90%;
+      max-width: var(--ancho-max);
+      margin: 0 auto;
+    }
+
+
+    .placeholder-img {
+      background: var(--color-gris);
+      border-radius: var(--radio);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--color-rosa);
+      font-size: 0.9rem;
+    }
+
+    .boton {
+      display: inline-block;
+      padding: 0.75rem 1.75rem;
+      border-radius: var(--radio);
+      background: var(--color-primario);
+      color: rgb(237, 234, 247);
+      font-weight: 600;
+      border: 2px solid var(--color-primario);
+      cursor: pointer;
+      transition: opacity 0.2s;
+    }
+    .boton:hover { opacity: 0.85; }
+    .boton--secundario { background: transparent; color: var(--color-primario); }
+
+    /* Header  */
+    .header {
+      border-bottom: 1px solid var(--color-gris);
+      position: sticky;
+      top: 0;
+      background: var(--color-fondo);
+      z-index: 10;
+    }
+    .header .contenedor {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 72px;
+    }
+    .logo { font-size: 1.4rem; font-weight: 700; }
+    .nav ul { display: flex; gap: 2rem; list-style: none; }
+    .nav a:hover { text-decoration: underline; }
+    .menu-toggle { display: none; background: none; border: none; font-size: 1.6rem; cursor: pointer; }
+
+    .present { padding: 5rem 0; }
+    .hero .contenedor {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+      align-items: center;
+    }
+    .hero h1 { font-size: 2.75rem; line-height: 1.2; margin-bottom: 1rem; }
+    .hero p { color: var(--color-rosa); margin-bottom: 2rem; font-size: 1.1rem; }
+    .hero__botones { display: flex; gap: 1rem; flex-wrap: wrap; }
+    .hero .placeholder-img { height: 360px; }
+
+    /* generales */
+    .seccion { padding: 4rem 0; }
+    .seccion--gris { background: #f5f5f5; }
+    .seccion__titulo { text-align: center; font-size: 2rem; margin-bottom: 0.5rem; }
+    .seccion__subtitulo {
+      text-align: center;
+      color: var(--color-rosa);
+      margin-bottom: 3rem;
+    }
+
+    /*  Tarjetas */
+    .tarjetas {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2rem;
+    }
+    .tarjeta {
+      border: 1px solid var(--color-gris);
+      border-radius: var(--radio);
+      overflow: hidden;
+      background: #fff;
+    }
+    .tarjeta .placeholder-img { height: 180px; border-radius: 0; }
+    .tarjeta__cuerpo { padding: 1.5rem; }
+    .tarjeta h3 { margin-bottom: 0.5rem; }
+    .tarjeta p { color: var(--color-rosa); font-size: 0.95rem; }
+
+    /*  Sobre mí / Info */
+    .info .contenedor {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+      align-items: center;
+    }
+    .info .placeholder-img { height: 320px; }
+    .info h2 { font-size: 2rem; margin-bottom: 1rem; }
+    .info p { color: var(--color-rosa); margin-bottom: 1rem; }
+
+    /*  Footer */
+    .footer {
+      background: var(--color-primario);
+      color: #fff;
+      padding: 2.5rem 0;
+    }
+    .footer .contenedor {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+    .footer ul { display: flex; gap: 1.5rem; list-style: none; }
+
+    /* ===== Responsive ===== */
+    @media (max-width: 900px) {
+      .hero .contenedor,
+      .info .contenedor { grid-template-columns: 1fr; }
+      .tarjetas { grid-template-columns: repeat(2, 1fr); }
+      .hero h1 { font-size: 2.2rem; }
+    }
+
+    @media (max-width: 600px) {
+      .menu-toggle { display: block; }
+      .nav {
+        display: none;
+        position: absolute;
+        top: 72px; left: 0; right: 0;
+        background: var(--color-fondo);
+        border-bottom: 1px solid var(--color-gris);
+      }
+      .nav.abierto { display: block; }
+      .nav ul { flex-direction: column; gap: 0; padding: 1rem 5%; }
+      .nav li { padding: 0.75rem 0; }
+      .tarjetas { grid-template-columns: 1fr; }
+      .footer .contenedor { flex-direction: column; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+
+
+
+
+  <main>
+
+    <section class="hero" id="inicio">
+      <div class="contenedor">
+        <div>
+          <h1>Eventos, cosplays y más en este lugar</h1>
+          <p>Amamos el anime y las experiencias que nos emocinan de este. </p>
+          <div class="hero__botones">
+            <a href="#servicios" class="boton">Lo más reciente</a>
+          </div>
+        </div>
+        <div class="placeholder-img" role="img" aria-label="Imagen principal">".images/yukawaii.jpeg"</div>
+      </div>
+    </section>
+
+    <section class="seccion seccion--gris" id="servicios">
+      <div class="contenedor">
+        <h2 class="seccion__titulo">Cosplays</h2>
+        <p class="seccion__subtitulo">Estos son algunos de los cosplays que se vieron en los ultimos eventos que pudimos observar.</p>
+
+        <div class="tarjetas">
+          <article class="tarjeta">
+            <div class="placeholder-img">Imagen</div>
+            <div class="tarjeta__cuerpo">
+              <h3>Cosplay original</h3>
+              <p>Descripción breve del contenido de esta tarjeta.</p>
+            </div>
+          </article>
+          <article class="tarjeta">
+            <div class="placeholder-img">Imagen</div>
+            <div class="tarjeta__cuerpo">
+              <h3>Naruto y hinata</h3>
+              <p>Traje comprado a un fabricante de cosplays, realizado por Enrique Aguilar y Maria Alvarado que se inspiro en la serie "Naruto" en los presonajes principales, Naruto y Hinata</p>
+            </div>
+          </article>
+          <article class="tarjeta">
+            <div class="placeholder-img">Imagen</div>
+            <div class="tarjeta__cuerpo">
+              <h3>Sailor Moon</h3>
+              <p>Traje hecho a mano por la cosplayer .... que se inspiro en la serie "Sailor Moon" en el personaje de Ayako</p>
+            </div>
+          </article>
+          <a href="#contacto" class="boton">Ver más</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== SOBRE NOSOTROS ===== -->
+    <section class="seccion info" id="nosotros">
+      <div class="contenedor">
+        <div class="placeholder-img" role="img" aria-label="Imagen de la sección">Imagen</div>
+        <div>
+          <h2>Sobre nosotros</h2>
+          <p>Nuestro objetivo con nuestra comunidad es ayudar a los que inician en este hermoso pasatiempo a encontrar los lugares y personas indicadas para sentirse parte de un grupo emocionante y divertido.</p>
+          <p>Tenmos más historias y experiencias por contarte.</p>
+          <a href="#contacto" class="boton">Saber más</a>
+        </div>
+      </div>
+    </section>
+
+
+
+  <footer class="footer">
+    <div class="contenedor">
+      <p>26 de noviembre de 2026, Alejandro Durán. </p>
+      
+    </div>
+  </footer>
+
+  <script>
+    
+    const toggle = document.querySelector('.menu-toggle');
+    const nav = document.getElementById('nav');
+    toggle.addEventListener('click', () => {
+      const abierto = nav.classList.toggle('abierto');
+      toggle.setAttribute('aria-expanded', abierto);
+    });
+    nav.querySelectorAll('a').forEach(a =>
+      a.addEventListener('click', () => {
+        nav.classList.remove('abierto');
+        toggle.setAttribute('aria-expanded', false);
+      })
+    );
+  </script>
+</body>
+</html>

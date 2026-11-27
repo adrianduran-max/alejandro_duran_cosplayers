@@ -1,0 +1,672 @@
+
+/* ---------- 1. VARIABLES ---------- */
+:root {
+ 
+  --color-fondo: #ffffff;
+  --color-superficie: #f5f5f5;
+  --color-texto: #222222;
+  --color-texto-suave: #8c8c8c;
+  --color-borde: #d9d9d9;
+  --color-primario: #333333;
+  --color-primario-hover: #1a1a1a;
+
+  /* Colores de estado */
+  --color-exito: #2e7d32;
+  --color-exito-fondo: #e8f5e9;
+  --color-error: #c62828;
+  --color-error-fondo: #ffebee;
+  --color-aviso: #ed6c02;
+  --color-aviso-fondo: #fff4e5;
+  --color-info: #0277bd;
+  --color-info-fondo: #e1f5fe;
+
+  /* Medidas */
+  --radio-sm: 4px;
+  --radio: 8px;
+  --radio-lg: 16px;
+  --sombra-sm: 0 1px 3px rgba(0, 0, 0, 0.1);
+  --sombra: 0 4px 12px rgba(0, 0, 0, 0.12);
+  --sombra-lg: 0 12px 32px rgba(0, 0, 0, 0.2);
+  --transicion: 0.2s ease;
+  --fuente: "Inter", Arial, Helvetica, sans-serif;
+}
+
+/* ---------- 2. RESET Y BASE ---------- */
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: var(--fuente);
+  color: var(--color-texto);
+  background: var(--color-fondo);
+  line-height: 1.6;
+}
+
+img { max-width: 100%; display: block; }
+a { color: inherit; text-decoration: none; }
+
+:focus-visible {
+  outline: 2px solid var(--color-info);
+  outline-offset: 2px;
+}
+
+/* =========================================================
+   3. BOTONES
+   ========================================================= */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.7rem 1.5rem;
+  font-family: inherit;
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1;
+  border: 2px solid transparent;
+  border-radius: var(--radio);
+  cursor: pointer;
+  user-select: none;
+  white-space: nowrap;
+  transition: background var(--transicion), color var(--transicion),
+              border-color var(--transicion), transform 0.1s, box-shadow var(--transicion);
+}
+.btn:active { transform: scale(0.97); }
+
+.btn--primario { background: var(--color-primario); color: #fff; }
+.btn--primario:hover { background: var(--color-primario-hover); box-shadow: var(--sombra-sm); }
+
+.btn--secundario { background: var(--color-borde); color: var(--color-texto); }
+.btn--secundario:hover { background: #c4c4c4; }
+
+.btn--contorno { background: transparent; color: var(--color-primario); border-color: var(--color-primario); }
+.btn--contorno:hover { background: var(--color-primario); color: #fff; }
+
+.btn--fantasma { background: transparent; color: var(--color-texto); }
+.btn--fantasma:hover { background: var(--color-superficie); }
+
+.btn--exito { background: var(--color-exito); color: #fff; }
+.btn--exito:hover { filter: brightness(0.9); }
+
+.btn--peligro { background: var(--color-error); color: #fff; }
+.btn--peligro:hover { filter: brightness(0.9); }
+
+.btn--enlace { background: none; color: var(--color-info); padding: 0; text-decoration: underline; }
+
+/* Tamaños */
+.btn--sm { padding: 0.45rem 1rem; font-size: 0.85rem; }
+.btn--lg { padding: 1rem 2.25rem; font-size: 1.15rem; }
+.btn--bloque { display: flex; width: 100%; }
+
+/* Botón solo icono (cuadrado / redondo) */
+.btn--icono { padding: 0; width: 2.75rem; height: 2.75rem; }
+.btn--redondo { border-radius: 50%; }
+
+/* Deshabilitado */
+.btn:disabled,
+.btn[aria-disabled="true"] {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+/* Cargando: añade la clase y el texto se oculta tras un spinner */
+.btn--cargando { position: relative; color: transparent !important; pointer-events: none; }
+.btn--cargando::after {
+  content: "";
+  position: absolute;
+  width: 1.1em; height: 1.1em;
+  border: 2px solid #fff;
+  border-right-color: transparent;
+  border-radius: 50%;
+  animation: girar 0.7s linear infinite;
+}
+.btn--contorno.btn--cargando::after,
+.btn--fantasma.btn--cargando::after,
+.btn--secundario.btn--cargando::after { border-color: var(--color-primario); border-right-color: transparent; }
+
+/* Grupo de botones pegados */
+.grupo-btn { display: inline-flex; }
+.grupo-btn .btn { border-radius: 0; }
+.grupo-btn .btn:first-child { border-radius: var(--radio) 0 0 var(--radio); }
+.grupo-btn .btn:last-child { border-radius: 0 var(--radio) var(--radio) 0; }
+.grupo-btn .btn + .btn { margin-left: -2px; }
+
+/* Botón flotante (FAB) */
+.btn-flotante {
+  position: fixed;
+  right: 1.5rem; bottom: 1.5rem;
+  width: 3.5rem; height: 3.5rem;
+  border-radius: 50%;
+  background: var(--color-primario);
+  color: #fff;
+  font-size: 1.5rem;
+  border: none;
+  box-shadow: var(--sombra-lg);
+  cursor: pointer;
+  z-index: 900;
+  transition: transform var(--transicion);
+}
+.btn-flotante:hover { transform: scale(1.08); }
+
+/* =========================================================
+   4. VENTANAS
+   ========================================================= */
+
+/* ---- 4.1 Ventana modal ----
+   <div class="modal" id="miModal">
+     <div class="modal__ventana">
+       <header class="modal__cabecera"><h3>Título</h3>
+         <button class="modal__cerrar">&times;</button></header>
+       <div class="modal__cuerpo">...</div>
+       <footer class="modal__pie">...botones...</footer>
+     </div>
+   </div>
+   Abrir: añadir clase .modal--abierto
+   Tamaños: .modal__ventana--sm / --lg / --pantalla
+*/
+.modal {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  background: rgba(0, 0, 0, 0.5);
+  z-index: 1000;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity var(--transicion), visibility var(--transicion);
+}
+.modal--abierto { opacity: 1; visibility: visible; }
+
+.modal__ventana {
+  width: 100%;
+  max-width: 520px;
+  max-height: 90vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--color-fondo);
+  border-radius: var(--radio-lg);
+  box-shadow: var(--sombra-lg);
+  overflow: hidden;
+  transform: translateY(20px) scale(0.97);
+  transition: transform var(--transicion);
+}
+.modal--abierto .modal__ventana { transform: translateY(0) scale(1); }
+
+.modal__ventana--sm { max-width: 380px; }
+.modal__ventana--lg { max-width: 820px; }
+.modal__ventana--pantalla { max-width: none; height: 100%; max-height: none; border-radius: 0; }
+
+.modal__cabecera {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.25rem 1.5rem;
+  border-bottom: 1px solid var(--color-borde);
+}
+.modal__cabecera h3 { font-size: 1.2rem; }
+
+.modal__cerrar {
+  background: none;
+  border: none;
+  font-size: 1.6rem;
+  line-height: 1;
+  color: var(--color-texto-suave);
+  cursor: pointer;
+  border-radius: var(--radio-sm);
+  width: 2rem; height: 2rem;
+}
+.modal__cerrar:hover { background: var(--color-superficie); color: var(--color-texto); }
+
+.modal__cuerpo { padding: 1.5rem; overflow-y: auto; }
+
+.modal__pie {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.75rem;
+  padding: 1rem 1.5rem;
+  border-top: 1px solid var(--color-borde);
+  background: var(--color-superficie);
+}
+
+/* ---- 4.2 Ventana de confirmación (variante del modal) ---- */
+.modal--confirmar .modal__ventana { max-width: 400px; text-align: center; }
+.modal--confirmar .modal__cuerpo { padding: 2rem 1.5rem 1rem; }
+.modal--confirmar .modal__pie { justify-content: center; background: none; border: none; padding-bottom: 1.5rem; }
+.modal__icono {
+  width: 3.5rem; height: 3.5rem;
+  margin: 0 auto 1rem;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  font-size: 1.6rem;
+  background: var(--color-aviso-fondo);
+  color: var(--color-aviso);
+}
+.modal__icono--peligro { background: var(--color-error-fondo); color: var(--color-error); }
+.modal__icono--exito { background: var(--color-exito-fondo); color: var(--color-exito); }
+
+/* ---- 4.3 Panel lateral (drawer) ----
+   <aside class="panel-lateral">...</aside> + .panel-lateral--abierto
+   Lado izquierdo: .panel-lateral--izq
+*/
+.panel-lateral {
+  position: fixed;
+  top: 0; right: 0;
+  width: min(360px, 90vw);
+  height: 100%;
+  background: var(--color-fondo);
+  box-shadow: var(--sombra-lg);
+  padding: 1.5rem;
+  overflow-y: auto;
+  z-index: 1001;
+  transform: translateX(100%);
+  transition: transform 0.3s ease;
+}
+.panel-lateral--izq { right: auto; left: 0; transform: translateX(-100%); }
+.panel-lateral--abierto { transform: translateX(0); }
+
+/* ---- 4.4 Tarjeta / ventana fija ---- */
+.tarjeta {
+  background: var(--color-fondo);
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio);
+  overflow: hidden;
+  transition: box-shadow var(--transicion), transform var(--transicion);
+}
+.tarjeta--elevada { border: none; box-shadow: var(--sombra); }
+.tarjeta--interactiva:hover { box-shadow: var(--sombra); transform: translateY(-4px); cursor: pointer; }
+.tarjeta__imagen { height: 180px; background: var(--color-borde); }
+.tarjeta__cuerpo { padding: 1.5rem; }
+.tarjeta__titulo { font-size: 1.15rem; margin-bottom: 0.5rem; }
+.tarjeta__texto { color: var(--color-texto-suave); font-size: 0.95rem; }
+.tarjeta__pie {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 1.5rem;
+  border-top: 1px solid var(--color-borde);
+}
+
+/* ---- 4.5 Ventana estilo aplicación (con barra de título) ---- */
+.ventana-app {
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio);
+  box-shadow: var(--sombra);
+  overflow: hidden;
+  background: var(--color-fondo);
+}
+.ventana-app__barra {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.6rem 1rem;
+  background: var(--color-superficie);
+  border-bottom: 1px solid var(--color-borde);
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+.ventana-app__puntos { display: flex; gap: 6px; margin-right: 0.5rem; }
+.ventana-app__puntos span { width: 12px; height: 12px; border-radius: 50%; background: var(--color-borde); }
+.ventana-app__puntos span:nth-child(1) { background: #ff5f57; }
+.ventana-app__puntos span:nth-child(2) { background: #febc2e; }
+.ventana-app__puntos span:nth-child(3) { background: #28c840; }
+.ventana-app__contenido { padding: 1.5rem; }
+
+/* =========================================================
+   5. ALERTAS Y NOTIFICACIONES
+   ========================================================= */
+
+/* ---- 5.1 Alerta en línea ----
+   <div class="alerta alerta--exito">Mensaje</div>
+*/
+.alerta {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  padding: 1rem 1.25rem;
+  border-radius: var(--radio);
+  border-left: 4px solid;
+  font-size: 0.95rem;
+}
+.alerta--info   { background: var(--color-info-fondo);  border-color: var(--color-info);  color: #01579b; }
+.alerta--exito  { background: var(--color-exito-fondo); border-color: var(--color-exito); color: #1b5e20; }
+.alerta--aviso  { background: var(--color-aviso-fondo); border-color: var(--color-aviso); color: #8a4100; }
+.alerta--error  { background: var(--color-error-fondo); border-color: var(--color-error); color: #8e0000; }
+.alerta__cerrar { margin-left: auto; background: none; border: none; cursor: pointer; font-size: 1.2rem; color: inherit; opacity: 0.7; }
+.alerta__cerrar:hover { opacity: 1; }
+
+/* ---- 5.2 Toast (notificación flotante) ----
+   <div class="toasts"><div class="toast toast--exito">Guardado</div></div>
+*/
+.toasts {
+  position: fixed;
+  top: 1.5rem; right: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  z-index: 1100;
+}
+.toast {
+  min-width: 260px;
+  max-width: 360px;
+  padding: 0.9rem 1.25rem;
+  border-radius: var(--radio);
+  background: var(--color-primario);
+  color: #fff;
+  box-shadow: var(--sombra);
+  animation: entrarToast 0.3s ease;
+}
+.toast--exito { background: var(--color-exito); }
+.toast--error { background: var(--color-error); }
+.toast--aviso { background: var(--color-aviso); }
+.toast--info  { background: var(--color-info); }
+
+/* ---- 5.3 Tooltip ----
+   <span class="tooltip" data-tooltip="Texto de ayuda">?</span>
+*/
+.tooltip { position: relative; cursor: help; }
+.tooltip::after {
+  content: attr(data-tooltip);
+  position: absolute;
+  bottom: calc(100% + 8px);
+  left: 50%;
+  transform: translateX(-50%) translateY(4px);
+  padding: 0.4rem 0.7rem;
+  background: var(--color-primario);
+  color: #fff;
+  font-size: 0.8rem;
+  white-space: nowrap;
+  border-radius: var(--radio-sm);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--transicion), transform var(--transicion);
+}
+.tooltip:hover::after,
+.tooltip:focus::after { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+/* =========================================================
+   6. MENÚS Y NAVEGACIÓN
+   ========================================================= */
+
+/* ---- 6.1 Menú desplegable ----
+   <div class="desplegable">
+     <button class="btn btn--contorno">Opciones ▾</button>
+     <ul class="desplegable__menu"><li><a href="#">Opción</a></li></ul>
+   </div>
+   Abrir con .desplegable--abierto (o con hover en escritorio)
+*/
+.desplegable { position: relative; display: inline-block; }
+.desplegable__menu {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  min-width: 200px;
+  list-style: none;
+  padding: 0.4rem 0;
+  background: var(--color-fondo);
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio);
+  box-shadow: var(--sombra);
+  z-index: 500;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-6px);
+  transition: all var(--transicion);
+}
+.desplegable--abierto .desplegable__menu,
+.desplegable:hover .desplegable__menu { opacity: 1; visibility: visible; transform: translateY(0); }
+.desplegable__menu a { display: block; padding: 0.6rem 1rem; }
+.desplegable__menu a:hover { background: var(--color-superficie); }
+.desplegable__separador { height: 1px; margin: 0.4rem 0; background: var(--color-borde); }
+
+/* ---- 6.2 Pestañas (tabs) ----
+   <div class="pestanas">
+     <button class="pestana pestana--activa">Uno</button>
+     <button class="pestana">Dos</button>
+   </div>
+*/
+.pestanas { display: flex; gap: 0.25rem; border-bottom: 2px solid var(--color-borde); }
+.pestana {
+  padding: 0.75rem 1.25rem;
+  background: none;
+  border: none;
+  border-bottom: 2px solid transparent;
+  margin-bottom: -2px;
+  font-family: inherit;
+  font-size: 1rem;
+  color: var(--color-texto-suave);
+  cursor: pointer;
+  transition: color var(--transicion), border-color var(--transicion);
+}
+.pestana:hover { color: var(--color-texto); }
+.pestana--activa { color: var(--color-texto); font-weight: 600; border-bottom-color: var(--color-primario); }
+.pestana-contenido { padding: 1.5rem 0; }
+
+/* ---- 6.3 Acordeón (usa <details>/<summary>) ---- */
+.acordeon { border: 1px solid var(--color-borde); border-radius: var(--radio); overflow: hidden; }
+.acordeon details + details { border-top: 1px solid var(--color-borde); }
+.acordeon summary {
+  padding: 1rem 1.25rem;
+  font-weight: 600;
+  cursor: pointer;
+  list-style: none;
+  display: flex;
+  justify-content: space-between;
+}
+.acordeon summary::-webkit-details-marker { display: none; }
+.acordeon summary::after { content: "+"; font-size: 1.2rem; transition: transform var(--transicion); }
+.acordeon details[open] summary::after { transform: rotate(45deg); }
+.acordeon details > div { padding: 0 1.25rem 1rem; color: var(--color-texto-suave); }
+
+/* ---- 6.4 Paginación ---- */
+.paginacion { display: flex; gap: 0.35rem; list-style: none; }
+.paginacion a {
+  display: grid;
+  place-items: center;
+  min-width: 2.4rem; height: 2.4rem;
+  padding: 0 0.6rem;
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio-sm);
+}
+.paginacion a:hover { background: var(--color-superficie); }
+.paginacion .activa a { background: var(--color-primario); color: #fff; border-color: var(--color-primario); }
+
+/* ---- 6.5 Migas de pan ---- */
+.migas { display: flex; flex-wrap: wrap; gap: 0.5rem; list-style: none; font-size: 0.9rem; color: var(--color-texto-suave); }
+.migas li + li::before { content: "/"; margin-right: 0.5rem; }
+.migas a:hover { color: var(--color-texto); text-decoration: underline; }
+
+/* =========================================================
+   7. FORMULARIOS
+   ========================================================= */
+.campo { display: flex; flex-direction: column; gap: 0.4rem; margin-bottom: 1.25rem; }
+.campo label { font-weight: 600; font-size: 0.9rem; }
+.campo__ayuda { font-size: 0.8rem; color: var(--color-texto-suave); }
+
+.input,
+.select,
+.textarea {
+  width: 100%;
+  padding: 0.75rem 1rem;
+  font-family: inherit;
+  font-size: 1rem;
+  color: var(--color-texto);
+  background: var(--color-fondo);
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio);
+  transition: border-color var(--transicion), box-shadow var(--transicion);
+}
+.input:focus,
+.select:focus,
+.textarea:focus {
+  outline: none;
+  border-color: var(--color-primario);
+  box-shadow: 0 0 0 3px rgba(51, 51, 51, 0.15);
+}
+.input::placeholder,
+.textarea::placeholder { color: var(--color-texto-suave); }
+.textarea { min-height: 120px; resize: vertical; }
+.select {
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23333' stroke-width='2' fill='none'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 1rem center;
+  padding-right: 2.5rem;
+}
+
+/* Estados de validación */
+.campo--error .input, .campo--error .textarea, .campo--error .select { border-color: var(--color-error); }
+.campo--error .campo__ayuda { color: var(--color-error); }
+.campo--exito .input { border-color: var(--color-exito); }
+
+.input:disabled, .select:disabled, .textarea:disabled {
+  background: var(--color-superficie);
+  color: var(--color-texto-suave);
+  cursor: not-allowed;
+}
+
+/* Checkbox y radio */
+.check {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  cursor: pointer;
+  margin-right: 1.25rem;
+}
+.check input { width: 1.1rem; height: 1.1rem; accent-color: var(--color-primario); cursor: pointer; }
+
+/* Interruptor (switch)
+   <label class="switch"><input type="checkbox"><span class="switch__pista"></span> Texto</label>
+*/
+.switch { display: inline-flex; align-items: center; gap: 0.6rem; cursor: pointer; }
+.switch input { position: absolute; opacity: 0; width: 0; height: 0; }
+.switch__pista {
+  position: relative;
+  width: 44px; height: 24px;
+  background: var(--color-borde);
+  border-radius: 999px;
+  transition: background var(--transicion);
+}
+.switch__pista::after {
+  content: "";
+  position: absolute;
+  top: 3px; left: 3px;
+  width: 18px; height: 18px;
+  background: #fff;
+  border-radius: 50%;
+  box-shadow: var(--sombra-sm);
+  transition: transform var(--transicion);
+}
+.switch input:checked + .switch__pista { background: var(--color-primario); }
+.switch input:checked + .switch__pista::after { transform: translateX(20px); }
+.switch input:focus-visible + .switch__pista { outline: 2px solid var(--color-info); outline-offset: 2px; }
+
+/* Buscador con icono */
+.buscador { position: relative; }
+.buscador .input { padding-left: 2.5rem; }
+.buscador::before {
+  content: "⌕";
+  position: absolute;
+  left: 0.9rem; top: 50%;
+  transform: translateY(-50%);
+  color: var(--color-texto-suave);
+  font-size: 1.2rem;
+}
+
+/* =========================================================
+   8. ELEMENTOS PEQUEÑOS
+   ========================================================= */
+
+/* Etiquetas / badges */
+.badge {
+  display: inline-block;
+  padding: 0.2rem 0.65rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  border-radius: 999px;
+  background: var(--color-borde);
+  color: var(--color-texto);
+}
+.badge--exito { background: var(--color-exito-fondo); color: var(--color-exito); }
+.badge--error { background: var(--color-error-fondo); color: var(--color-error); }
+.badge--aviso { background: var(--color-aviso-fondo); color: var(--color-aviso); }
+.badge--info  { background: var(--color-info-fondo);  color: var(--color-info); }
+
+/* Avatar */
+.avatar {
+  width: 2.5rem; height: 2.5rem;
+  border-radius: 50%;
+  background: var(--color-borde);
+  display: inline-grid;
+  place-items: center;
+  font-weight: 600;
+  overflow: hidden;
+}
+.avatar--lg { width: 4rem; height: 4rem; font-size: 1.3rem; }
+
+/* Barra de progreso
+   <div class="progreso"><div class="progreso__barra" style="width:60%"></div></div>
+*/
+.progreso { height: 8px; background: var(--color-borde); border-radius: 999px; overflow: hidden; }
+.progreso__barra { height: 100%; background: var(--color-primario); transition: width 0.4s ease; }
+
+/* Spinner suelto */
+.spinner {
+  width: 2rem; height: 2rem;
+  border: 3px solid var(--color-borde);
+  border-top-color: var(--color-primario);
+  border-radius: 50%;
+  animation: girar 0.8s linear infinite;
+}
+
+/* Placeholder de imagen (wireframe) */
+.placeholder-img {
+  background: var(--color-borde);
+  border-radius: var(--radio);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-texto-suave);
+  font-size: 0.9rem;
+}
+
+/* Esqueleto de carga */
+.esqueleto {
+  background: linear-gradient(90deg, var(--color-borde) 25%, #ececec 50%, var(--color-borde) 75%);
+  background-size: 200% 100%;
+  border-radius: var(--radio-sm);
+  animation: brillo 1.4s infinite;
+}
+
+/* Tabla */
+.tabla { width: 100%; border-collapse: collapse; font-size: 0.95rem; }
+.tabla th, .tabla td { padding: 0.8rem 1rem; text-align: left; border-bottom: 1px solid var(--color-borde); }
+.tabla th { background: var(--color-superficie); font-weight: 600; }
+.tabla tbody tr:hover { background: var(--color-superficie); }
+
+/* =========================================================
+   9. ANIMACIONES
+   ========================================================= */
+@keyframes girar { to { transform: rotate(360deg); } }
+@keyframes brillo { 0% { background-position: 200% 0; } 100% { background-position: -200% 0; } }
+@keyframes entrarToast { from { opacity: 0; transform: translateX(100%); } to { opacity: 1; transform: translateX(0); } }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
+
+/* =========================================================
+   10. RESPONSIVE
+   ========================================================= */
+@media (max-width: 600px) {
+  .modal { align-items: flex-end; padding: 0; }
+  .modal__ventana { max-width: none; border-radius: var(--radio-lg) var(--radio-lg) 0 0; }
+  .modal__pie { flex-direction: column-reverse; }
+  .modal__pie .btn { width: 100%; }
+  .toasts { left: 1rem; right: 1rem; top: 1rem; }
+  .toast { max-width: none; }
+  .pestanas { overflow-x: auto; }
+}
