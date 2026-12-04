@@ -1,0 +1,28 @@
+{
+  // Configuraciones para abrir la página desde VS Code con F5
+  // (Ejecutar y depurar → elegir la configuración en la lista).
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Abrir index.html en Chrome",
+      "type": "chrome",
+      "request": "launch",
+      "file": "${workspaceFolder}/index.html",
+      "webRoot": "${workspaceFolder}"
+    },
+    {
+      "name": "Abrir index.html en Edge",
+      "type": "msedge",
+      "request": "launch",
+      "file": "${workspaceFolder}/index.html",
+      "webRoot": "${workspaceFolder}"
+    },
+    {
+      "name": "Abrir con Live Server (puerto 5500)",
+      "type": "chrome",
+      "request": "launch",
+      "url": "http://127.0.0.1:5500/index.html",
+      "webRoot": "${workspaceFolder}"
+    }
+  ]
+}

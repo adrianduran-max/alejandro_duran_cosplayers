@@ -1,14 +1,24 @@
+/* =========================================================
+   style.css — Cosplays (Trabajo Final, Alejandro Durán)
+   1. Variables          6. Página Populares
+   2. Base               7. Botones
+   3. Layout / header    8. Ventanas (modal, tarjetas)
+   4. Página Inicio      9. Alertas, toasts, tooltips, formularios
+   5. Página Eventos    10. Animaciones y responsive
+   ========================================================= */
 
 /* ---------- 1. VARIABLES ---------- */
 :root {
- 
-  --color-fondo: #ffffff;
-  --color-superficie: #f5f5f5;
-  --color-texto: #222222;
-  --color-texto-suave: #8c8c8c;
-  --color-borde: #d9d9d9;
-  --color-primario: #333333;
-  --color-primario-hover: #1a1a1a;
+  /* Paleta del proyecto */
+  --color-fondo: #580884;          /* morado de fondo */
+  --color-superficie: #6a1598;     /* morado un poco más claro (tarjetas, secciones) */
+  --color-texto: #f7ecff;          /* texto claro para buen contraste */
+  --color-texto-suave: #f58ff0;    /* rosa */
+  --color-primario: #77077f;
+  --color-primario-hover: #93109d;
+  --color-acento: #f58ff0;         /* rosa para bordes y detalles */
+  --color-verde: #166c34;          /* fondo de imágenes de ejemplo */
+  --color-borde: rgba(245, 143, 240, 0.35);
 
   /* Colores de estado */
   --color-exito: #2e7d32;
@@ -24,40 +34,214 @@
   --radio-sm: 4px;
   --radio: 8px;
   --radio-lg: 16px;
-  --sombra-sm: 0 1px 3px rgba(0, 0, 0, 0.1);
-  --sombra: 0 4px 12px rgba(0, 0, 0, 0.12);
-  --sombra-lg: 0 12px 32px rgba(0, 0, 0, 0.2);
+  --sombra-sm: 0 1px 3px rgba(0, 0, 0, 0.25);
+  --sombra: 0 4px 14px rgba(0, 0, 0, 0.3);
+  --sombra-lg: 0 12px 32px rgba(0, 0, 0, 0.45);
   --transicion: 0.2s ease;
-  --fuente: "Inter", Arial, Helvetica, sans-serif;
+  --ancho-max: 1200px;
+  --alto-header: 72px;
+  --fuente: "Inter", "Comic Sans MS", Helvetica, sans-serif;
 }
 
-/* ---------- 2. RESET Y BASE ---------- */
+/* ---------- 2. BASE ---------- */
 *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+html { scroll-behavior: smooth; scroll-padding-top: var(--alto-header); }
 
 body {
   font-family: var(--fuente);
   color: var(--color-texto);
   background: var(--color-fondo);
   line-height: 1.6;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
 }
+main { flex: 1; }
 
 img { max-width: 100%; display: block; }
 a { color: inherit; text-decoration: none; }
+[hidden] { display: none !important; }   /* para que el buscador pueda ocultar eventos */
 
-:focus-visible {
-  outline: 2px solid var(--color-info);
-  outline-offset: 2px;
+:focus-visible { outline: 2px solid var(--color-acento); outline-offset: 2px; }
+
+.contenedor { width: 90%; max-width: var(--ancho-max); margin: 0 auto; }
+.centrado { text-align: center; margin-top: 2.5rem; }
+
+/* Imagen de ejemplo (wireframe) */
+.placeholder-img {
+  background: var(--color-verde);
+  border-radius: var(--radio);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-texto);
+  font-size: 0.9rem;
 }
 
+/* ---------- 3. HEADER Y NAVEGACIÓN ---------- */
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: var(--color-fondo);
+  border-bottom: 1px solid var(--color-borde);
+  transition: box-shadow var(--transicion);
+}
+.header--sombra { box-shadow: var(--sombra); }   /* la añade script.js al bajar */
+
+.header .contenedor {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: var(--alto-header);
+}
+
+.logo {
+  font-size: 1.2rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+  padding: 0.25rem 0.75rem;
+  border: 2px solid var(--color-texto);
+  border-radius: var(--radio-sm);
+}
+
+.nav ul { display: flex; gap: 1.75rem; list-style: none; }
+.nav a {
+  padding: 0.25rem 0;
+  border-bottom: 2px solid transparent;
+  transition: border-color var(--transicion), color var(--transicion);
+}
+.nav a:hover { color: var(--color-acento); }
+.nav a.activo { font-weight: 700; border-bottom-color: var(--color-texto); }  /* página actual */
+
+.menu-toggle {
+  display: none;
+  background: none;
+  border: none;
+  color: var(--color-texto);
+  font-size: 1.6rem;
+  cursor: pointer;
+}
+
+/* ---------- 4. PÁGINA INICIO ---------- */
+.hero { padding: 5rem 0; }
+.hero .contenedor {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3rem;
+  align-items: center;
+}
+.hero h1 { font-size: 2.75rem; line-height: 1.2; margin-bottom: 1rem; }
+.hero p { color: var(--color-texto-suave); margin-bottom: 2rem; font-size: 1.1rem; }
+.hero__botones { display: flex; gap: 1rem; flex-wrap: wrap; }
+.hero__img,
+.hero .placeholder-img {
+  width: 100%;
+  height: 360px;
+  object-fit: cover;
+  border-radius: var(--radio-lg);
+  box-shadow: var(--sombra);
+}
+
+.seccion { padding: 4rem 0; }
+.seccion--alterna { background: var(--color-superficie); }
+.seccion__titulo { text-align: center; font-size: 2rem; margin-bottom: 0.5rem; }
+.seccion__subtitulo {
+  text-align: center;
+  color: var(--color-texto-suave);
+  max-width: 640px;
+  margin: 0 auto 3rem;
+}
+
+.tarjetas {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2rem;
+}
+
+.info .contenedor {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3rem;
+  align-items: center;
+}
+.info__imagen { height: 320px; }
+.info h2 { font-size: 2rem; margin-bottom: 1rem; }
+.info p { color: var(--color-texto-suave); margin-bottom: 1rem; }
+.info .btn { margin-top: 0.5rem; }
+
+/* ---------- 5. PÁGINA EVENTOS ---------- */
+.pagina__titulo { font-size: 2rem; margin-bottom: 1.5rem; }
+.pagina__subtitulo { font-size: 1.1rem; margin: -0.75rem 0 1.5rem; color: var(--color-texto-suave); }
+.pagina__buscador { max-width: 420px; margin-bottom: 1.75rem; }
+
+.eventos { display: flex; flex-direction: column; gap: 1.5rem; }
+
+.evento {
+  display: grid;
+  grid-template-columns: 260px 1fr;
+  gap: 1.5rem;
+  padding: 1rem;
+  background: var(--color-superficie);
+  border: 2px solid var(--color-borde);
+  border-radius: var(--radio);
+  transition: border-color var(--transicion), transform var(--transicion);
+}
+.evento:hover { border-color: var(--color-acento); transform: translateX(4px); }
+.evento__imagen { height: 160px; }
+.evento__titulo { font-size: 1.15rem; margin-bottom: 0.75rem; }
+.evento__fecha { font-weight: 700; margin-bottom: 0.5rem; }
+.evento__texto { color: var(--color-texto-suave); margin-bottom: 1rem; }
+
+.sin-resultados { color: var(--color-texto-suave); margin-bottom: 1rem; }
+
+/* ---------- 6. PÁGINA POPULARES ---------- */
+.productos {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+}
+.producto {
+  padding: 0.75rem;
+  background: var(--color-superficie);
+  border: 2px solid var(--color-borde);
+  border-radius: var(--radio);
+}
+.producto__imagen { height: 180px; margin-bottom: 0.75rem; }
+.producto__titulo { font-size: 1rem; margin-bottom: 0.25rem; }
+.producto__texto { color: var(--color-texto-suave); font-size: 0.9rem; }
+
+/* ---------- FOOTER ---------- */
+.footer {
+  background: var(--color-primario);
+  color: var(--color-texto);
+  padding: 2rem 0;
+  border-top: 1px solid var(--color-borde);
+}
+.footer .contenedor {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+.footer ul { display: flex; gap: 1.5rem; list-style: none; }
+.footer a:hover { color: var(--color-acento); text-decoration: underline; }
+.footer--simple .contenedor { justify-content: center; font-size: 0.9rem; }
+
 /* =========================================================
-   3. BOTONES
+   7. BOTONES
+   Variantes: --primario --secundario --contorno --fantasma
+              --exito --peligro --enlace
+   Tamaños:   --sm --lg --bloque | Otros: --icono --redondo --cargando
    ========================================================= */
 .btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
-  padding: 0.7rem 1.5rem;
+  padding: 0.75rem 1.6rem;
   font-family: inherit;
   font-size: 1rem;
   font-weight: 600;
@@ -72,99 +256,69 @@ a { color: inherit; text-decoration: none; }
 }
 .btn:active { transform: scale(0.97); }
 
-.btn--primario { background: var(--color-primario); color: #fff; }
-.btn--primario:hover { background: var(--color-primario-hover); box-shadow: var(--sombra-sm); }
+.btn--primario { background: var(--color-primario); color: var(--color-texto); border-color: var(--color-acento); }
+.btn--primario:hover { background: var(--color-primario-hover); box-shadow: 0 0 14px rgba(245, 143, 240, 0.45); }
 
-.btn--secundario { background: var(--color-borde); color: var(--color-texto); }
-.btn--secundario:hover { background: #c4c4c4; }
+.btn--secundario { background: var(--color-acento); color: #3a0558; }
+.btn--secundario:hover { filter: brightness(1.08); }
 
-.btn--contorno { background: transparent; color: var(--color-primario); border-color: var(--color-primario); }
-.btn--contorno:hover { background: var(--color-primario); color: #fff; }
+.btn--contorno { background: transparent; color: var(--color-texto); border-color: var(--color-texto); }
+.btn--contorno:hover { background: var(--color-texto); color: var(--color-fondo); }
 
 .btn--fantasma { background: transparent; color: var(--color-texto); }
 .btn--fantasma:hover { background: var(--color-superficie); }
 
 .btn--exito { background: var(--color-exito); color: #fff; }
-.btn--exito:hover { filter: brightness(0.9); }
-
 .btn--peligro { background: var(--color-error); color: #fff; }
-.btn--peligro:hover { filter: brightness(0.9); }
+.btn--exito:hover, .btn--peligro:hover { filter: brightness(0.9); }
 
-.btn--enlace { background: none; color: var(--color-info); padding: 0; text-decoration: underline; }
+.btn--enlace { background: none; color: var(--color-acento); padding: 0; text-decoration: underline; }
 
-/* Tamaños */
 .btn--sm { padding: 0.45rem 1rem; font-size: 0.85rem; }
 .btn--lg { padding: 1rem 2.25rem; font-size: 1.15rem; }
 .btn--bloque { display: flex; width: 100%; }
-
-/* Botón solo icono (cuadrado / redondo) */
 .btn--icono { padding: 0; width: 2.75rem; height: 2.75rem; }
 .btn--redondo { border-radius: 50%; }
 
-/* Deshabilitado */
-.btn:disabled,
-.btn[aria-disabled="true"] {
-  opacity: 0.5;
-  cursor: not-allowed;
-  transform: none;
-  box-shadow: none;
-}
+.btn:disabled, .btn[aria-disabled="true"] { opacity: 0.5; cursor: not-allowed; transform: none; box-shadow: none; }
 
-/* Cargando: añade la clase y el texto se oculta tras un spinner */
 .btn--cargando { position: relative; color: transparent !important; pointer-events: none; }
 .btn--cargando::after {
   content: "";
   position: absolute;
   width: 1.1em; height: 1.1em;
-  border: 2px solid #fff;
+  border: 2px solid var(--color-texto);
   border-right-color: transparent;
   border-radius: 50%;
   animation: girar 0.7s linear infinite;
 }
-.btn--contorno.btn--cargando::after,
-.btn--fantasma.btn--cargando::after,
-.btn--secundario.btn--cargando::after { border-color: var(--color-primario); border-right-color: transparent; }
 
-/* Grupo de botones pegados */
-.grupo-btn { display: inline-flex; }
-.grupo-btn .btn { border-radius: 0; }
-.grupo-btn .btn:first-child { border-radius: var(--radio) 0 0 var(--radio); }
-.grupo-btn .btn:last-child { border-radius: 0 var(--radio) var(--radio) 0; }
-.grupo-btn .btn + .btn { margin-left: -2px; }
-
-/* Botón flotante (FAB) */
+/* Botón flotante "volver arriba" */
 .btn-flotante {
   position: fixed;
   right: 1.5rem; bottom: 1.5rem;
-  width: 3.5rem; height: 3.5rem;
+  width: 3.25rem; height: 3.25rem;
   border-radius: 50%;
   background: var(--color-primario);
-  color: #fff;
-  font-size: 1.5rem;
-  border: none;
+  color: var(--color-texto);
+  border: 2px solid var(--color-acento);
+  font-size: 1.4rem;
   box-shadow: var(--sombra-lg);
   cursor: pointer;
   z-index: 900;
-  transition: transform var(--transicion);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(10px);
+  transition: opacity var(--transicion), visibility var(--transicion), transform var(--transicion);
 }
+.btn-flotante--visible { opacity: 1; visibility: visible; transform: translateY(0); }
 .btn-flotante:hover { transform: scale(1.08); }
 
 /* =========================================================
-   4. VENTANAS
+   8. VENTANAS
    ========================================================= */
 
-/* ---- 4.1 Ventana modal ----
-   <div class="modal" id="miModal">
-     <div class="modal__ventana">
-       <header class="modal__cabecera"><h3>Título</h3>
-         <button class="modal__cerrar">&times;</button></header>
-       <div class="modal__cuerpo">...</div>
-       <footer class="modal__pie">...botones...</footer>
-     </div>
-   </div>
-   Abrir: añadir clase .modal--abierto
-   Tamaños: .modal__ventana--sm / --lg / --pantalla
-*/
+/* ---- Modal ---- (abrir con .modal--abierto) */
 .modal {
   position: fixed;
   inset: 0;
@@ -172,7 +326,7 @@ a { color: inherit; text-decoration: none; }
   align-items: center;
   justify-content: center;
   padding: 1rem;
-  background: rgba(0, 0, 0, 0.5);
+  background: rgba(20, 0, 30, 0.7);
   z-index: 1000;
   opacity: 0;
   visibility: hidden;
@@ -187,6 +341,7 @@ a { color: inherit; text-decoration: none; }
   display: flex;
   flex-direction: column;
   background: var(--color-fondo);
+  border: 2px solid var(--color-acento);
   border-radius: var(--radio-lg);
   box-shadow: var(--sombra-lg);
   overflow: hidden;
@@ -194,10 +349,8 @@ a { color: inherit; text-decoration: none; }
   transition: transform var(--transicion);
 }
 .modal--abierto .modal__ventana { transform: translateY(0) scale(1); }
-
 .modal__ventana--sm { max-width: 380px; }
 .modal__ventana--lg { max-width: 820px; }
-.modal__ventana--pantalla { max-width: none; height: 100%; max-height: none; border-radius: 0; }
 
 .modal__cabecera {
   display: flex;
@@ -207,7 +360,6 @@ a { color: inherit; text-decoration: none; }
   border-bottom: 1px solid var(--color-borde);
 }
 .modal__cabecera h3 { font-size: 1.2rem; }
-
 .modal__cerrar {
   background: none;
   border: none;
@@ -219,9 +371,7 @@ a { color: inherit; text-decoration: none; }
   width: 2rem; height: 2rem;
 }
 .modal__cerrar:hover { background: var(--color-superficie); color: var(--color-texto); }
-
 .modal__cuerpo { padding: 1.5rem; overflow-y: auto; }
-
 .modal__pie {
   display: flex;
   justify-content: flex-end;
@@ -231,27 +381,7 @@ a { color: inherit; text-decoration: none; }
   background: var(--color-superficie);
 }
 
-/* ---- 4.2 Ventana de confirmación (variante del modal) ---- */
-.modal--confirmar .modal__ventana { max-width: 400px; text-align: center; }
-.modal--confirmar .modal__cuerpo { padding: 2rem 1.5rem 1rem; }
-.modal--confirmar .modal__pie { justify-content: center; background: none; border: none; padding-bottom: 1.5rem; }
-.modal__icono {
-  width: 3.5rem; height: 3.5rem;
-  margin: 0 auto 1rem;
-  display: grid;
-  place-items: center;
-  border-radius: 50%;
-  font-size: 1.6rem;
-  background: var(--color-aviso-fondo);
-  color: var(--color-aviso);
-}
-.modal__icono--peligro { background: var(--color-error-fondo); color: var(--color-error); }
-.modal__icono--exito { background: var(--color-exito-fondo); color: var(--color-exito); }
-
-/* ---- 4.3 Panel lateral (drawer) ----
-   <aside class="panel-lateral">...</aside> + .panel-lateral--abierto
-   Lado izquierdo: .panel-lateral--izq
-*/
+/* ---- Panel lateral ---- (abrir con .panel-lateral--abierto) */
 .panel-lateral {
   position: fixed;
   top: 0; right: 0;
@@ -265,306 +395,97 @@ a { color: inherit; text-decoration: none; }
   transform: translateX(100%);
   transition: transform 0.3s ease;
 }
-.panel-lateral--izq { right: auto; left: 0; transform: translateX(-100%); }
 .panel-lateral--abierto { transform: translateX(0); }
 
-/* ---- 4.4 Tarjeta / ventana fija ---- */
+/* ---- Tarjetas ---- */
 .tarjeta {
   background: var(--color-fondo);
-  border: 1px solid var(--color-borde);
+  border: 2px solid var(--color-borde);
   border-radius: var(--radio);
   overflow: hidden;
-  transition: box-shadow var(--transicion), transform var(--transicion);
+  transition: box-shadow var(--transicion), transform var(--transicion), border-color var(--transicion);
 }
-.tarjeta--elevada { border: none; box-shadow: var(--sombra); }
-.tarjeta--interactiva:hover { box-shadow: var(--sombra); transform: translateY(-4px); cursor: pointer; }
-.tarjeta__imagen { height: 180px; background: var(--color-borde); }
+.tarjeta--interactiva { cursor: pointer; transition: box-shadow var(--transicion), transform var(--transicion), border-color var(--transicion); }
+.tarjeta--interactiva:hover { box-shadow: var(--sombra); transform: translateY(-4px); border-color: var(--color-acento); }
+.tarjeta__imagen { height: 180px; border-radius: 0; }
 .tarjeta__cuerpo { padding: 1.5rem; }
 .tarjeta__titulo { font-size: 1.15rem; margin-bottom: 0.5rem; }
 .tarjeta__texto { color: var(--color-texto-suave); font-size: 0.95rem; }
-.tarjeta__pie {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 1rem 1.5rem;
-  border-top: 1px solid var(--color-borde);
-}
-
-/* ---- 4.5 Ventana estilo aplicación (con barra de título) ---- */
-.ventana-app {
-  border: 1px solid var(--color-borde);
-  border-radius: var(--radio);
-  box-shadow: var(--sombra);
-  overflow: hidden;
-  background: var(--color-fondo);
-}
-.ventana-app__barra {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-  padding: 0.6rem 1rem;
-  background: var(--color-superficie);
-  border-bottom: 1px solid var(--color-borde);
-  font-size: 0.9rem;
-  font-weight: 600;
-}
-.ventana-app__puntos { display: flex; gap: 6px; margin-right: 0.5rem; }
-.ventana-app__puntos span { width: 12px; height: 12px; border-radius: 50%; background: var(--color-borde); }
-.ventana-app__puntos span:nth-child(1) { background: #ff5f57; }
-.ventana-app__puntos span:nth-child(2) { background: #febc2e; }
-.ventana-app__puntos span:nth-child(3) { background: #28c840; }
-.ventana-app__contenido { padding: 1.5rem; }
 
 /* =========================================================
-   5. ALERTAS Y NOTIFICACIONES
+   9. ALERTAS, TOASTS, TOOLTIPS, FORMULARIOS, BADGES
    ========================================================= */
-
-/* ---- 5.1 Alerta en línea ----
-   <div class="alerta alerta--exito">Mensaje</div>
-*/
 .alerta {
   display: flex;
-  align-items: flex-start;
   gap: 0.75rem;
   padding: 1rem 1.25rem;
   border-radius: var(--radio);
   border-left: 4px solid;
   font-size: 0.95rem;
 }
-.alerta--info   { background: var(--color-info-fondo);  border-color: var(--color-info);  color: #01579b; }
-.alerta--exito  { background: var(--color-exito-fondo); border-color: var(--color-exito); color: #1b5e20; }
-.alerta--aviso  { background: var(--color-aviso-fondo); border-color: var(--color-aviso); color: #8a4100; }
-.alerta--error  { background: var(--color-error-fondo); border-color: var(--color-error); color: #8e0000; }
-.alerta__cerrar { margin-left: auto; background: none; border: none; cursor: pointer; font-size: 1.2rem; color: inherit; opacity: 0.7; }
-.alerta__cerrar:hover { opacity: 1; }
+.alerta--info  { background: var(--color-info-fondo);  border-color: var(--color-info);  color: #01579b; }
+.alerta--exito { background: var(--color-exito-fondo); border-color: var(--color-exito); color: #1b5e20; }
+.alerta--aviso { background: var(--color-aviso-fondo); border-color: var(--color-aviso); color: #8a4100; }
+.alerta--error { background: var(--color-error-fondo); border-color: var(--color-error); color: #8e0000; }
 
-/* ---- 5.2 Toast (notificación flotante) ----
-   <div class="toasts"><div class="toast toast--exito">Guardado</div></div>
-*/
 .toasts {
   position: fixed;
-  top: 1.5rem; right: 1.5rem;
+  top: calc(var(--alto-header) + 1rem); right: 1.5rem;
   display: flex;
   flex-direction: column;
   gap: 0.75rem;
   z-index: 1100;
 }
 .toast {
-  min-width: 260px;
+  min-width: 240px;
   max-width: 360px;
   padding: 0.9rem 1.25rem;
   border-radius: var(--radio);
   background: var(--color-primario);
-  color: #fff;
+  border: 1px solid var(--color-acento);
+  color: var(--color-texto);
   box-shadow: var(--sombra);
   animation: entrarToast 0.3s ease;
 }
-.toast--exito { background: var(--color-exito); }
-.toast--error { background: var(--color-error); }
-.toast--aviso { background: var(--color-aviso); }
-.toast--info  { background: var(--color-info); }
 
-/* ---- 5.3 Tooltip ----
-   <span class="tooltip" data-tooltip="Texto de ayuda">?</span>
-*/
 .tooltip { position: relative; cursor: help; }
 .tooltip::after {
   content: attr(data-tooltip);
   position: absolute;
   bottom: calc(100% + 8px);
   left: 50%;
-  transform: translateX(-50%) translateY(4px);
+  transform: translateX(-50%);
   padding: 0.4rem 0.7rem;
-  background: var(--color-primario);
-  color: #fff;
+  background: #1e0030;
+  color: var(--color-texto);
   font-size: 0.8rem;
   white-space: nowrap;
   border-radius: var(--radio-sm);
   opacity: 0;
   pointer-events: none;
-  transition: opacity var(--transicion), transform var(--transicion);
+  transition: opacity var(--transicion);
 }
-.tooltip:hover::after,
-.tooltip:focus::after { opacity: 1; transform: translateX(-50%) translateY(0); }
+.tooltip:hover::after, .tooltip:focus::after { opacity: 1; }
 
-/* =========================================================
-   6. MENÚS Y NAVEGACIÓN
-   ========================================================= */
-
-/* ---- 6.1 Menú desplegable ----
-   <div class="desplegable">
-     <button class="btn btn--contorno">Opciones ▾</button>
-     <ul class="desplegable__menu"><li><a href="#">Opción</a></li></ul>
-   </div>
-   Abrir con .desplegable--abierto (o con hover en escritorio)
-*/
-.desplegable { position: relative; display: inline-block; }
-.desplegable__menu {
-  position: absolute;
-  top: calc(100% + 6px);
-  left: 0;
-  min-width: 200px;
-  list-style: none;
-  padding: 0.4rem 0;
-  background: var(--color-fondo);
-  border: 1px solid var(--color-borde);
-  border-radius: var(--radio);
-  box-shadow: var(--sombra);
-  z-index: 500;
-  opacity: 0;
-  visibility: hidden;
-  transform: translateY(-6px);
-  transition: all var(--transicion);
-}
-.desplegable--abierto .desplegable__menu,
-.desplegable:hover .desplegable__menu { opacity: 1; visibility: visible; transform: translateY(0); }
-.desplegable__menu a { display: block; padding: 0.6rem 1rem; }
-.desplegable__menu a:hover { background: var(--color-superficie); }
-.desplegable__separador { height: 1px; margin: 0.4rem 0; background: var(--color-borde); }
-
-/* ---- 6.2 Pestañas (tabs) ----
-   <div class="pestanas">
-     <button class="pestana pestana--activa">Uno</button>
-     <button class="pestana">Dos</button>
-   </div>
-*/
-.pestanas { display: flex; gap: 0.25rem; border-bottom: 2px solid var(--color-borde); }
-.pestana {
-  padding: 0.75rem 1.25rem;
-  background: none;
-  border: none;
-  border-bottom: 2px solid transparent;
-  margin-bottom: -2px;
-  font-family: inherit;
-  font-size: 1rem;
-  color: var(--color-texto-suave);
-  cursor: pointer;
-  transition: color var(--transicion), border-color var(--transicion);
-}
-.pestana:hover { color: var(--color-texto); }
-.pestana--activa { color: var(--color-texto); font-weight: 600; border-bottom-color: var(--color-primario); }
-.pestana-contenido { padding: 1.5rem 0; }
-
-/* ---- 6.3 Acordeón (usa <details>/<summary>) ---- */
-.acordeon { border: 1px solid var(--color-borde); border-radius: var(--radio); overflow: hidden; }
-.acordeon details + details { border-top: 1px solid var(--color-borde); }
-.acordeon summary {
-  padding: 1rem 1.25rem;
-  font-weight: 600;
-  cursor: pointer;
-  list-style: none;
-  display: flex;
-  justify-content: space-between;
-}
-.acordeon summary::-webkit-details-marker { display: none; }
-.acordeon summary::after { content: "+"; font-size: 1.2rem; transition: transform var(--transicion); }
-.acordeon details[open] summary::after { transform: rotate(45deg); }
-.acordeon details > div { padding: 0 1.25rem 1rem; color: var(--color-texto-suave); }
-
-/* ---- 6.4 Paginación ---- */
-.paginacion { display: flex; gap: 0.35rem; list-style: none; }
-.paginacion a {
-  display: grid;
-  place-items: center;
-  min-width: 2.4rem; height: 2.4rem;
-  padding: 0 0.6rem;
-  border: 1px solid var(--color-borde);
-  border-radius: var(--radio-sm);
-}
-.paginacion a:hover { background: var(--color-superficie); }
-.paginacion .activa a { background: var(--color-primario); color: #fff; border-color: var(--color-primario); }
-
-/* ---- 6.5 Migas de pan ---- */
-.migas { display: flex; flex-wrap: wrap; gap: 0.5rem; list-style: none; font-size: 0.9rem; color: var(--color-texto-suave); }
-.migas li + li::before { content: "/"; margin-right: 0.5rem; }
-.migas a:hover { color: var(--color-texto); text-decoration: underline; }
-
-/* =========================================================
-   7. FORMULARIOS
-   ========================================================= */
-.campo { display: flex; flex-direction: column; gap: 0.4rem; margin-bottom: 1.25rem; }
-.campo label { font-weight: 600; font-size: 0.9rem; }
-.campo__ayuda { font-size: 0.8rem; color: var(--color-texto-suave); }
-
-.input,
-.select,
-.textarea {
+.input, .select, .textarea {
   width: 100%;
   padding: 0.75rem 1rem;
   font-family: inherit;
   font-size: 1rem;
   color: var(--color-texto);
-  background: var(--color-fondo);
-  border: 1px solid var(--color-borde);
+  background: var(--color-superficie);
+  border: 2px solid var(--color-borde);
   border-radius: var(--radio);
   transition: border-color var(--transicion), box-shadow var(--transicion);
 }
-.input:focus,
-.select:focus,
-.textarea:focus {
+.input:focus, .select:focus, .textarea:focus {
   outline: none;
-  border-color: var(--color-primario);
-  box-shadow: 0 0 0 3px rgba(51, 51, 51, 0.15);
+  border-color: var(--color-acento);
+  box-shadow: 0 0 0 3px rgba(245, 143, 240, 0.25);
 }
-.input::placeholder,
-.textarea::placeholder { color: var(--color-texto-suave); }
+.input::placeholder, .textarea::placeholder { color: var(--color-texto-suave); opacity: 0.8; }
 .textarea { min-height: 120px; resize: vertical; }
-.select {
-  appearance: none;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23333' stroke-width='2' fill='none'/%3E%3C/svg%3E");
-  background-repeat: no-repeat;
-  background-position: right 1rem center;
-  padding-right: 2.5rem;
-}
 
-/* Estados de validación */
-.campo--error .input, .campo--error .textarea, .campo--error .select { border-color: var(--color-error); }
-.campo--error .campo__ayuda { color: var(--color-error); }
-.campo--exito .input { border-color: var(--color-exito); }
-
-.input:disabled, .select:disabled, .textarea:disabled {
-  background: var(--color-superficie);
-  color: var(--color-texto-suave);
-  cursor: not-allowed;
-}
-
-/* Checkbox y radio */
-.check {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  cursor: pointer;
-  margin-right: 1.25rem;
-}
-.check input { width: 1.1rem; height: 1.1rem; accent-color: var(--color-primario); cursor: pointer; }
-
-/* Interruptor (switch)
-   <label class="switch"><input type="checkbox"><span class="switch__pista"></span> Texto</label>
-*/
-.switch { display: inline-flex; align-items: center; gap: 0.6rem; cursor: pointer; }
-.switch input { position: absolute; opacity: 0; width: 0; height: 0; }
-.switch__pista {
-  position: relative;
-  width: 44px; height: 24px;
-  background: var(--color-borde);
-  border-radius: 999px;
-  transition: background var(--transicion);
-}
-.switch__pista::after {
-  content: "";
-  position: absolute;
-  top: 3px; left: 3px;
-  width: 18px; height: 18px;
-  background: #fff;
-  border-radius: 50%;
-  box-shadow: var(--sombra-sm);
-  transition: transform var(--transicion);
-}
-.switch input:checked + .switch__pista { background: var(--color-primario); }
-.switch input:checked + .switch__pista::after { transform: translateX(20px); }
-.switch input:focus-visible + .switch__pista { outline: 2px solid var(--color-info); outline-offset: 2px; }
-
-/* Buscador con icono */
 .buscador { position: relative; }
 .buscador .input { padding-left: 2.5rem; }
 .buscador::before {
@@ -574,99 +495,66 @@ a { color: inherit; text-decoration: none; }
   transform: translateY(-50%);
   color: var(--color-texto-suave);
   font-size: 1.2rem;
+  pointer-events: none;
 }
 
-/* =========================================================
-   8. ELEMENTOS PEQUEÑOS
-   ========================================================= */
-
-/* Etiquetas / badges */
 .badge {
   display: inline-block;
   padding: 0.2rem 0.65rem;
   font-size: 0.75rem;
   font-weight: 600;
   border-radius: 999px;
-  background: var(--color-borde);
-  color: var(--color-texto);
+  background: var(--color-acento);
+  color: #3a0558;
 }
-.badge--exito { background: var(--color-exito-fondo); color: var(--color-exito); }
-.badge--error { background: var(--color-error-fondo); color: var(--color-error); }
-.badge--aviso { background: var(--color-aviso-fondo); color: var(--color-aviso); }
-.badge--info  { background: var(--color-info-fondo);  color: var(--color-info); }
-
-/* Avatar */
-.avatar {
-  width: 2.5rem; height: 2.5rem;
-  border-radius: 50%;
-  background: var(--color-borde);
-  display: inline-grid;
-  place-items: center;
-  font-weight: 600;
-  overflow: hidden;
-}
-.avatar--lg { width: 4rem; height: 4rem; font-size: 1.3rem; }
-
-/* Barra de progreso
-   <div class="progreso"><div class="progreso__barra" style="width:60%"></div></div>
-*/
-.progreso { height: 8px; background: var(--color-borde); border-radius: 999px; overflow: hidden; }
-.progreso__barra { height: 100%; background: var(--color-primario); transition: width 0.4s ease; }
-
-/* Spinner suelto */
-.spinner {
-  width: 2rem; height: 2rem;
-  border: 3px solid var(--color-borde);
-  border-top-color: var(--color-primario);
-  border-radius: 50%;
-  animation: girar 0.8s linear infinite;
-}
-
-/* Placeholder de imagen (wireframe) */
-.placeholder-img {
-  background: var(--color-borde);
-  border-radius: var(--radio);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: var(--color-texto-suave);
-  font-size: 0.9rem;
-}
-
-/* Esqueleto de carga */
-.esqueleto {
-  background: linear-gradient(90deg, var(--color-borde) 25%, #ececec 50%, var(--color-borde) 75%);
-  background-size: 200% 100%;
-  border-radius: var(--radio-sm);
-  animation: brillo 1.4s infinite;
-}
-
-/* Tabla */
-.tabla { width: 100%; border-collapse: collapse; font-size: 0.95rem; }
-.tabla th, .tabla td { padding: 0.8rem 1rem; text-align: left; border-bottom: 1px solid var(--color-borde); }
-.tabla th { background: var(--color-superficie); font-weight: 600; }
-.tabla tbody tr:hover { background: var(--color-superficie); }
 
 /* =========================================================
-   9. ANIMACIONES
+   10. ANIMACIONES Y RESPONSIVE
    ========================================================= */
+
+/* Aparecer al hacer scroll: script.js añade .visible */
+/* Solo se ocultan si JavaScript está activo (script.js pone la clase .js en <html>) */
+.js .aparecer { opacity: 0; transform: translateY(24px); transition: opacity 0.6s ease, transform 0.6s ease; }
+.js .aparecer.visible { opacity: 1; transform: none; }
+
 @keyframes girar { to { transform: rotate(360deg); } }
-@keyframes brillo { 0% { background-position: 200% 0; } 100% { background-position: -200% 0; } }
-@keyframes entrarToast { from { opacity: 0; transform: translateX(100%); } to { opacity: 1; transform: translateX(0); } }
+@keyframes entrarToast { from { opacity: 0; transform: translateX(100%); } to { opacity: 1; transform: none; } }
 
 @media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
   *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+  .aparecer { opacity: 1; transform: none; }
 }
 
-/* =========================================================
-   10. RESPONSIVE
-   ========================================================= */
+@media (max-width: 900px) {
+  .hero .contenedor, .info .contenedor { grid-template-columns: 1fr; }
+  .tarjetas, .productos { grid-template-columns: repeat(2, 1fr); }
+  .hero h1 { font-size: 2.2rem; }
+  .evento { grid-template-columns: 200px 1fr; }
+}
+
+@media (max-width: 700px) {
+  .menu-toggle { display: block; }
+  .nav {
+    display: none;
+    position: absolute;
+    top: var(--alto-header); left: 0; right: 0;
+    background: var(--color-fondo);
+    border-bottom: 1px solid var(--color-borde);
+    box-shadow: var(--sombra);
+  }
+  .nav.abierto { display: block; }
+  .nav ul { flex-direction: column; gap: 0; padding: 0.5rem 5%; }
+  .nav li { padding: 0.6rem 0; }
+  .nav a.activo { border-bottom: none; color: var(--color-acento); }
+}
+
 @media (max-width: 600px) {
+  .tarjetas, .productos { grid-template-columns: 1fr; }
+  .evento { grid-template-columns: 1fr; }
+  .evento__imagen { height: 180px; }
+  .footer .contenedor { flex-direction: column; text-align: center; }
   .modal { align-items: flex-end; padding: 0; }
   .modal__ventana { max-width: none; border-radius: var(--radio-lg) var(--radio-lg) 0 0; }
-  .modal__pie { flex-direction: column-reverse; }
-  .modal__pie .btn { width: 100%; }
-  .toasts { left: 1rem; right: 1rem; top: 1rem; }
-  .toast { max-width: none; }
-  .pestanas { overflow-x: auto; }
+  .toasts { left: 1rem; right: 1rem; }
 }

@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Cosplays más populares y últimos realizados.">
+  <title>Populares | Cosplays</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ===== HEADER ===== -->
+  <header class="header">
+    <div class="contenedor">
+      <a href="index.html" class="logo">COSPLYS</a>
+      <button class="menu-toggle" aria-label="Abrir menú" aria-expanded="false" aria-controls="nav">☰</button>
+      <nav class="nav" id="nav">
+        <ul>
+          <li><a href="index.html">Inicio</a></li>
+          <li><a href="populares.html">Populares</a></li>
+          <li><a href="eventos.html">Eventos</a></li>
+          <li><a href="index.html#cosplays">Cosplays</a></li>
+          <li><a href="index.html#nosotros">Nosotros</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="seccion">
+    <div class="contenedor">
+      <h1 class="pagina__titulo">Populares</h1>
+      <h2 class="pagina__subtitulo">Últimos realizados</h2>
+
+      <div class="productos">
+        <article class="producto tarjeta--interactiva aparecer"
+                 data-titulo="Producto 1"
+                 data-texto="Describe aquí el cosplay: personaje, serie, materiales y quién lo realizó.">
+          <div class="placeholder-img producto__imagen">Imagen</div>
+          <h2 class="producto__titulo">Producto 1</h2>
+          <p class="producto__texto">Personaje · Serie · Materiales usados.</p>
+        </article>
+
+        <article class="producto tarjeta--interactiva aparecer"
+                 data-titulo="Producto 2"
+                 data-texto="Describe aquí el cosplay: personaje, serie, materiales y quién lo realizó.">
+          <div class="placeholder-img producto__imagen">Imagen</div>
+          <h2 class="producto__titulo">Producto 2</h2>
+          <p class="producto__texto">Personaje · Serie · Materiales usados.</p>
+        </article>
+
+        <article class="producto tarjeta--interactiva aparecer"
+                 data-titulo="Producto 3"
+                 data-texto="Describe aquí el cosplay: personaje, serie, materiales y quién lo realizó.">
+          <div class="placeholder-img producto__imagen">Imagen</div>
+          <h2 class="producto__titulo">Producto 3</h2>
+          <p class="producto__texto">Personaje · Serie · Materiales usados.</p>
+        </article>
+
+        <article class="producto tarjeta--interactiva aparecer"
+                 data-titulo="Producto 4"
+                 data-texto="Describe aquí el cosplay: personaje, serie, materiales y quién lo realizó.">
+          <div class="placeholder-img producto__imagen">Imagen</div>
+          <h2 class="producto__titulo">Producto 4</h2>
+          <p class="producto__texto">Personaje · Serie · Materiales usados.</p>
+        </article>
+
+        <article class="producto tarjeta--interactiva aparecer"
+                 data-titulo="Producto 5"
+                 data-texto="Describe aquí el cosplay: personaje, serie, materiales y quién lo realizó.">
+          <div class="placeholder-img producto__imagen">Imagen</div>
+          <h2 class="producto__titulo">Producto 5</h2>
+          <p class="producto__texto">Personaje · Serie · Materiales usados.</p>
+        </article>
+
+        <article class="producto tarjeta--interactiva aparecer"
+                 data-titulo="Producto 6"
+                 data-texto="Describe aquí el cosplay: personaje, serie, materiales y quién lo realizó.">
+          <div class="placeholder-img producto__imagen">Imagen</div>
+          <h2 class="producto__titulo">Producto 6</h2>
+          <p class="producto__texto">Personaje · Serie · Materiales usados.</p>
+        </article>
+      </div>
+    </div>
+  </main>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="footer footer--simple" id="contacto">
+    <div class="contenedor">
+      <p>Pie de página · <a href="#contacto">Contacto</a> · <a href="#">Redes</a> · © Cosplay <span class="anio-actual">2026</span></p>
+    </div>
+  </footer>
+
+  <!-- Modal de detalle -->
+  <div class="modal" id="modalDetalle" aria-hidden="true">
+    <div class="modal__ventana" role="dialog" aria-modal="true" aria-labelledby="modalTitulo">
+      <header class="modal__cabecera">
+        <h3 id="modalTitulo">Título</h3>
+        <button class="modal__cerrar" aria-label="Cerrar">&times;</button>
+      </header>
+      <div class="modal__cuerpo" id="modalTexto"></div>
+      <footer class="modal__pie">
+        <button class="btn btn--contorno modal__cerrar-btn">Cerrar</button>
+      </footer>
+    </div>
+  </div>
+
+  <button class="btn-flotante" id="btnArriba" aria-label="Volver arriba">↑</button>
+
+  <script src="script.js"></script>
+</body>
+</html>
