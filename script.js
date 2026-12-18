@@ -14,7 +14,6 @@ document.addEventListener('DOMContentLoaded', () => {
   animarAlBajar();
   imagenesDeRespaldo();
   modalDetalle();
-  buscadorEventos();
   anioActual();
 });
 
@@ -149,28 +148,7 @@ function modalDetalle() {
   });
 }
 
-/* 8. Buscador de la página de eventos */
-function buscadorEventos() {
-  const input = document.getElementById('buscarEvento');
-  const lista = document.getElementById('listaEventos');
-  const aviso = document.getElementById('sinResultados');
-  if (!input || !lista) return;
-
-  const normalizar = t => t.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
-
-  input.addEventListener('input', () => {
-    const busqueda = normalizar(input.value.trim());
-    let visibles = 0;
-    lista.querySelectorAll('.evento').forEach(evento => {
-      const coincide = normalizar(evento.textContent).includes(busqueda);
-      evento.hidden = !coincide;
-      if (coincide) visibles++;
-    });
-    if (aviso) aviso.hidden = visibles > 0;
-  });
-}
-
-/* 9. Año actual en el pie de página */
+/* 8. Año actual en el pie de página */
 function anioActual() {
   const anio = new Date().getFullYear();
   document.querySelectorAll('.anio-actual').forEach(el => (el.textContent = anio));
